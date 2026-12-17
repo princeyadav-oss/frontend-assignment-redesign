@@ -1,58 +1,108 @@
-# Frontend assignment: "What do I do first?"
+# StudioOS — Production Work Dashboard
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesigned production studio work tracker that helps teams identify urgent work, track blocked jobs, and understand daily workload at a glance.
 
-![The starting screen](docs/starting-screen.png)
+## Project Overview
 
-All names, clients and brands in this repo are made up.
+StudioOS redesigns the original "All Work" screen, which contained 50 jobs across 5 clients. In the original interface, every job had similar visual importance, making overdue and blocked work difficult to identify.
 
-## Your task
+The redesigned dashboard prioritizes important information and makes everyday work easier to manage.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## The 3 Key Questions
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+A person opening this dashboard at 10 AM should be able to answer:
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+1. **What work is overdue?** — Quickly identify late jobs that need attention.
+2. **What is blocked?** — Find jobs that cannot move forward.
+3. **What needs attention today?** — Identify jobs due today and track overall progress.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Design Decisions
 
-**Time:** about 5 hours in total. Take up to 5 days.
+- Added priority-focused summary cards for overdue, blocked, due-today, and completion metrics.
+- Organized work into a structured table instead of giving every item equal visual weight.
+- Added search, status, client, and priority filters.
+- Added sorting options to help users find important work faster.
+- Moved client navigation into the sidebar.
+- Added light and dark themes.
+- Added responsive layouts for laptop, tablet, and mobile screens.
 
-**AI tools are allowed.** Add a short note on how you used them.
+## Features
 
-## Run it
+- Real JSON data loaded from the `data/` directory.
+- Search across work items.
+- Filter by status, client, and priority.
+- Sort by due date, priority, and title.
+- Overdue and due-today identification.
+- Blocked work tracking.
+- Light and dark themes.
+- Normal, empty, and overloaded demo states.
+- Responsive interface.
 
-No install needed. From this folder:
+## Tech Stack
 
-```bash
-python3 -m http.server 8000
-# or: npx serve .
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- JSON
+- Google Fonts
+
+## Project Structure
+
+```text
+frontend-assignment-redesign/
+│
+├── index.html
+├── styles.css
+├── app.js
+│
+├── data/
+│   ├── work-items.json
+│   └── people-and-clients.json
+│
+├── docs/
+│
+└── README.md
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+## Run Locally
 
-## The data
+Clone the repository:
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+```bash
+git clone https://github.com/princeyadav-oss/frontend-assignment-redesign.git
+```
 
-You may add fields if your design needs them; say which and why.
+Open the project directory:
 
-## How to submit
+```bash
+cd frontend-assignment-redesign
+```
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+Start a local server:
 
-## What we look at
+```bash
+npx serve .
+```
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+Open the local URL shown in your terminal.
+
+## AI Tool Usage
+
+AI tools were used as development assistance for brainstorming dashboard layout improvements, refining UI styling, and debugging implementation issues. The project was tested locally and the implementation was reviewed during development.
+
+## Data
+
+The dashboard reads the original JSON files:
+
+- `data/work-items.json`
+- `data/people-and-clients.json`
+
+No additional data fields were introduced.
+
+## Repository
+
+[GitHub Repository](https://github.com/princeyadav-oss/frontend-assignment-redesign)
+
+---
+
+**Built as a frontend redesign assignment — StudioOS Production Work Dashboard.**
